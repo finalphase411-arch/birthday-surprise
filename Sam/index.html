@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday My Chiki 💖</title>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<style>
+
+body{
+    margin:0;
+    font-family:'Segoe UI', sans-serif;
+    overflow:hidden;
+    text-align:center;
+    color:white;
+}
+
+/* BACKGROUND IMAGE */
+body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    background:
+        linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)),
+        url("background.jpg") center/cover no-repeat;
+    z-index:-2;
+    animation:zoom 25s infinite alternate ease-in-out;
+}
+
+@keyframes zoom{
+    from{ transform:scale(1); }
+    to{ transform:scale(1.08); }
+}
+
+/* Stars */
+.star{
+    position:absolute;
+    width:2px;
+    height:2px;
+    background:white;
+    border-radius:50%;
+    animation: twinkle 2s infinite alternate;
+}
+@keyframes twinkle{
+    from{opacity:.3;}
+    to{opacity:1;}
+}
+
+section{ padding:50px 20px; }
+.hidden{ display:none; }
+
+.card{
+    background:rgba(255,255,255,0.1);
+    backdrop-filter:blur(10px);
+    padding:30px;
+    border-radius:20px;
+    max-width:700px;
+    margin:auto;
+    box-shadow:0 0 40px rgba(255,100,200,0.4);
+}
+
+/* Buttons */
+button{
+    padding:12px 25px;
+    border:none;
+    border-radius:25px;
+    font-size:16px;
+    cursor:pointer;
+    margin:10px;
+    transition:.3s;
+}
+
+.primary{
+    background:linear-gradient(45deg,#ff4b7d,#ff758c);
+    color:white;
+}
+.primary:hover{ transform:scale(1.1); }
+
+.secondary{
+    background:white;
+    color:black;
+    position:fixed;
+}
+
+/* Hearts */
+.heart{
+    font-size:45px;
+    position:absolute;
+    cursor:pointer;
+}
+
+/* Message now horizontal paragraph */
+#typedText{
+    font-size:18px;
+    line-height:1.8;
+    text-align:justify;
+}
+
+/* Petals */
+.petal{
+    position:absolute;
+    width:12px;
+    height:12px;
+    background:pink;
+    border-radius:50%;
+    opacity:.6;
+    animation: fall linear infinite;
+}
+@keyframes fall{
+    from{transform:translateY(-10vh);}
+    to{transform:translateY(110vh);}
+}
+
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop>
+<source src="https://www.bensound.com/bensound-music/bensound-love.mp3">
+</audio>
+
+<!-- COUNTDOWN -->
+<section id="countdownSection">
+<h1>🌙 Countdown Until I Celebrate You From India 💕</h1>
+<h2 id="countdown"></h2>
+</section>
+
+<!-- GAME -->
+<section id="gameSection" class="hidden">
+<h2>Catch 6 Hearts to Prove Our Love 💓</h2>
+</section>
+
+<!-- UNLOCK -->
+<section id="unlockSection" class="hidden">
+<div class="card">
+<h2>🎁 Ready to Open My Heart?</h2>
+<div style="position:relative;height:100px;">
+<button class="primary" id="yesBtn">YES, Always 💖</button>
+<button class="secondary" id="noBtn">No 🙈</button>
+</div>
+</div>
+</section>
+
+<!-- FINAL -->
+<section id="finalSection" class="hidden">
+<div class="card">
+<h2>Happy Birthday My Samyuktha 💕</h2>
+<p id="typedText"></p>
+</div>
+</section>
+
+<script>
+
+/* Stars */
+for(let i=0;i<150;i++){
+let s=document.createElement("div");
+s.className="star";
+s.style.left=Math.random()*100+"vw";
+s.style.top=Math.random()*100+"vh";
+s.style.animationDuration=(1+Math.random()*2)+"s";
+document.body.appendChild(s);
+}
+
+/* Petals */
+setInterval(()=>{
+let p=document.createElement("div");
+p.className="petal";
+p.style.left=Math.random()*100+"vw";
+p.style.animationDuration=(5+Math.random()*5)+"s";
+document.body.appendChild(p);
+setTimeout(()=>p.remove(),10000);
+},400);
+
+/* Countdown 10 sec */
+const birthday = new Date().getTime() + (10 * 1000);
+const countdownEl = document.getElementById("countdown");
+
+const timer = setInterval(()=>{
+const now = new Date().getTime();
+const distance = birthday - now;
+
+if(distance < 0){
+clearInterval(timer);
+document.getElementById("countdownSection").classList.add("hidden");
+document.getElementById("gameSection").classList.remove("hidden");
+startGame();
+}else{
+const s=Math.floor((distance%(1000*60))/1000);
+countdownEl.innerHTML=`${s}s`;
+}
+},1000);
+
+/* Game */
+let score=0;
+function startGame(){ createHeart(); }
+
+function createHeart(){
+let heart=document.createElement("div");
+heart.className="heart";
+heart.innerHTML="💖";
+heart.style.left=Math.random()*90+"vw";
+heart.style.top=Math.random()*70+"vh";
+heart.onclick=()=>{
+score++;
+heart.remove();
+if(score>=6){   // CHANGED TO 6
+document.getElementById("gameSection").classList.add("hidden");
+document.getElementById("unlockSection").classList.remove("hidden");
+}else createHeart();
+};
+document.getElementById("gameSection").appendChild(heart);
+}
+
+/* Fast NO button */
+const noBtn = document.getElementById("noBtn");
+
+function moveNoButton(){
+    const maxX = window.innerWidth - noBtn.offsetWidth;
+    const maxY = window.innerHeight - noBtn.offsetHeight;
+    noBtn.style.left = Math.random() * maxX + "px";
+    noBtn.style.top = Math.random() * maxY + "px";
+}
+
+noBtn.addEventListener("mouseover", moveNoButton);
+noBtn.addEventListener("touchstart", moveNoButton);
+
+/* YES CLICK */
+document.getElementById("yesBtn").onclick = () => {
+
+    document.body.style.transition="opacity 1.5s";
+    document.body.style.opacity="0";
+
+    setTimeout(()=>{
+        document.getElementById("unlockSection").classList.add("hidden");
+        document.getElementById("finalSection").classList.remove("hidden");
+        document.body.style.opacity="1";
+
+        document.getElementById("music").play();
+        confetti({particleCount:400,spread:200});
+        typeLetter();
+    },1500);
+};
+
+/* HORIZONTAL MESSAGE */
+const text = `My love… Right now you are in the USA, and I am here in India. Different skies, different time, different continents. But every night I close my eyes and I see you. Every morning, the first thought in my mind is your smile. Distance has tested us, but it has also proved something — my heart does not weaken with miles. It only grows stronger. You are not just my girlfriend. You are my future, my peace, my home. One day, this glowing line between our countries will disappear. And I will finally hold you without counting time zones. Until that day, I am yours — completely, endlessly, fearlessly. Happy Birthday, Samyuktha. I love you more than oceans, more than skies, more than words can ever explain. 💖`;
+
+function typeLetter(){
+let i=0;
+function typing(){
+if(i<text.length){
+document.getElementById("typedText").innerHTML+=text.charAt(i);
+i++;
+setTimeout(typing,20);
+}
+}
+typing();
+}
+
+</script>
+
+</body>
+</html>
